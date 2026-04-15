@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Required Training — ComplyHealth</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f172a;
+    --surface: rgba(255,255,255,0.04);
+    --surface-border: rgba(255,255,255,0.08);
+    --surface-hover: rgba(255,255,255,0.07);
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --white: #fff;
+    --green: #4ade80;
+    --green-bg: rgba(34,197,94,0.15);
+    --green-border: rgba(34,197,94,0.3);
+    --amber: #fbbf24;
+    --amber-bg: rgba(234,179,8,0.2);
+    --amber-border: rgba(234,179,8,0.3);
+    --blue: #60a5fa;
+    --radius: 16px;
+    --max-w: 1100px;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ───────────────────────────────────────── */
+  .header {
+    padding: 52px 32px 40px;
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .header h1 {
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .compliance-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    color: var(--green);
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .compliance-tag svg { flex-shrink: 0; }
+  .header-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 620px;
+    line-height: 1.75;
+  }
+
+  /* ── STATS ROW ────────────────────────────────────── */
+  .stats {
+    max-width: var(--max-w);
+    margin: 0 auto 40px;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+    padding: 22px 20px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: rgba(255,255,255,0.14); }
+  .stat-card .num {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--white);
+    display: block;
+    line-height: 1.2;
+  }
+  .stat-card .label {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-top: 6px;
+  }
+
+  /* ── SECTION HEADING ──────────────────────────────── */
+  .section-bar {
+    max-width: var(--max-w);
+    margin: 0 auto 20px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .section-bar h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .filter-pills {
+    display: flex;
+    gap: 8px;
+  }
+  .pill {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--surface-border);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill:hover, .pill.active {
+    background: rgba(255,255,255,0.08);
+    color: var(--white);
+    border-color: rgba(255,255,255,0.18);
+  }
+
+  /* ── COURSE GRID ──────────────────────────────────── */
+  .grid {
+    max-width: var(--max-w);
+    margin: 0 auto 64px;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: linear-gradient(165deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.015) 100%);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+  .card:hover {
+    border-color: rgba(255,255,255,0.18);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.25);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .card[data-topic="hipaa"]::before   { background: linear-gradient(90deg, #3b82f6, #06b6d4); }
+  .card[data-topic="wpv"]::before     { background: linear-gradient(90deg, #ef4444, #f97316); }
+  .card[data-topic="dei"]::before     { background: linear-gradient(90deg, #22c55e, #10b981); }
+  .card[data-topic="bias"]::before    { background: linear-gradient(90deg, #eab308, #f59e0b); }
+  .card[data-topic="harass"]::before  { background: linear-gradient(90deg, #a855f7, #6366f1); }
+  .card[data-topic="fire"]::before    { background: linear-gradient(90deg, #f97316, #ef4444); }
+
+  .card-body { padding: 28px 26px 26px; }
+
+  .card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .card[data-topic="hipaa"] .card-icon   { background: rgba(59,130,246,0.15); }
+  .card[data-topic="wpv"] .card-icon     { background: rgba(239,68,68,0.15); }
+  .card[data-topic="dei"] .card-icon     { background: rgba(34,197,94,0.15); }
+  .card[data-topic="bias"] .card-icon    { background: rgba(234,179,8,0.15); }
+  .card[data-topic="harass"] .card-icon  { background: rgba(168,85,247,0.15); }
+  .card[data-topic="fire"] .card-icon    { background: rgba(249,115,22,0.15); }
+
+  .card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .card .desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 22px;
+    min-height: 46px;
+  }
+
+  /* Progress bar inside card */
+  .card-progress {
+    margin-bottom: 18px;
+  }
+  .card-progress-track {
+    height: 4px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .card-progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+  .card[data-topic="hipaa"] .card-progress-fill   { background: #3b82f6; }
+  .card[data-topic="wpv"] .card-progress-fill     { background: #ef4444; }
+  .card[data-topic="dei"] .card-progress-fill     { background: #22c55e; }
+  .card[data-topic="bias"] .card-progress-fill    { background: #eab308; }
+  .card[data-topic="harass"] .card-progress-fill  { background: #a855f7; }
+  .card[data-topic="fire"] .card-progress-fill    { background: #f97316; }
+  .card-progress-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Card footer */
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .card-meta {
+    font-size: 12px;
+    color: var(--text-dim);
+    display: flex;
+    gap: 14px;
+  }
+  .card-meta span { display: flex; align-items: center; gap: 4px; }
+
+  .card-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-start {
+    background: rgba(255,255,255,0.08);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .btn-start:hover { background: rgba(255,255,255,0.14); }
+  .btn-continue {
+    background: var(--amber-bg);
+    color: var(--amber);
+    border: 1px solid var(--amber-border);
+  }
+  .btn-continue:hover { background: rgba(234,179,8,0.28); }
+  .btn-review {
+    background: var(--green-bg);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+  }
+  .btn-review:hover { background: rgba(34,197,94,0.22); }
+
+  /* ── DEADLINE BANNER ──────────────────────────────── */
+  .deadline-banner {
+    max-width: var(--max-w);
+    margin: 0 auto 32px;
+    padding: 0 32px;
+  }
+  .deadline-inner {
+    background: rgba(234,179,8,0.08);
+    border: 1px solid rgba(234,179,8,0.2);
+    border-radius: 12px;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--amber);
+  }
+  .deadline-inner svg { flex-shrink: 0; }
+  .deadline-inner strong { font-weight: 600; }
+
+  /* ── FOOTER ───────────────────────────────────────── */
+  .footer {
+    text-align: center;
+    padding: 32px 32px;
+    font-size: 12px;
+    color: #475569;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer a {
+    color: #64748b;
+    text-decoration: none;
+  }
+  .footer a:hover { color: var(--text-muted); }
+
+  /* ── RESPONSIVE ───────────────────────────────────── */
+  @media (max-width: 768px) {
+    .header h1 { font-size: 28px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: 1fr; }
+    .section-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+  @media (max-width: 480px) {
+    .header, .stats, .grid, .section-bar, .deadline-banner { padding-left: 18px; padding-right: 18px; }
+    .card-body { padding: 22px 20px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─────────────────────────────────────── -->
+<header class="header">
+  <div class="header-top">
+    <h1>Required Training</h1>
+    <div class="compliance-tag">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      FTCA / HRSA Compliant
+    </div>
+  </div>
+  <p class="header-sub">Complete all required courses to maintain Federal Tort Claims Act coverage. Each course includes knowledge checks and generates a completion certificate.</p>
+</header>
+
+<!-- ─── DEADLINE BANNER ────────────────────────────── -->
+<div class="deadline-banner">
+  <div class="deadline-inner">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <span><strong>Deadline: June 30, 2026</strong> &mdash; All courses must be completed before the end of Q2 to maintain deeming status.</span>
+  </div>
+</div>
+
+<!-- ─── STATS ──────────────────────────────────────── -->
+<div class="stats">
+  <div class="stat-card">
+    <span class="num">2</span>
+    <span class="label">Completed</span>
+  </div>
+  <div class="stat-card">
+    <span class="num">1</span>
+    <span class="label">In Progress</span>
+  </div>
+  <div class="stat-card">
+    <span class="num">3</span>
+    <span class="label">Remaining</span>
+  </div>
+  <div class="stat-card">
+    <span class="num">3.4 hr</span>
+    <span class="label">Est. Total Time</span>
+  </div>
+</div>
+
+<!-- ─── SECTION BAR ────────────────────────────────── -->
+<div class="section-bar">
+  <h2>All Courses</h2>
+  <div class="filter-pills">
+    <button class="pill active" data-filter="all">All</button>
+    <button class="pill" data-filter="not-started">Not Started</button>
+    <button class="pill" data-filter="in-progress">In Progress</button>
+    <button class="pill" data-filter="complete">Completed</button>
+  </div>
+</div>
+
+<!-- ─── COURSE GRID ────────────────────────────────── -->
+<div class="grid">
+
+  <!-- HIPAA -->
+  <div class="card" data-topic="hipaa" data-status="complete">
+    <div class="card-body">
+      <div class="card-icon">🔒</div>
+      <h3>HIPAA Privacy &amp; Security</h3>
+      <p class="desc">Protecting patient information, breach reporting requirements, and minimum necessary standards under the HIPAA Privacy and Security Rules.</p>
+      <div class="card-progress">
+        <div class="card-progress-track"><div class="card-progress-fill" style="width:100%"></div></div>
+        <div class="card-progress-label"><span>10 of 10 modules</span><span>100%</span></div>
+      </div>
+      <div class="card-footer">
+        <div class="card-meta">
+          <span>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            45 min
+          </span>
+          <span>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Certificate
+          </span>
+        </div>
+        <button class="card-btn btn-review">Review ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Workplace Violence -->
+  <div class="card" data-topic="wpv" data-status="complete">
+    <div class="card-body">
+      <div class="card-icon">🛡️</div>
+      <h3>Workplace Violence Prevention</h3>
+      <p class="desc">De-escalation techniques, threat assessment frameworks, reporting protocols, and active-threat emergency response procedures.</p>
+      <div class="card-progress">
+        <div class="card-progress-track"><div class="card-progress-fill" style="width:100%"></div></div>
+        <div class="card-progress-label"><span>8 of 8 modules</span><span>100%</span></div>
+      </div>
+      <div class="card-footer">
+        <div class="card-meta">
+          <span>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            30 min
+          </span>
+          <span>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Certificate
+          </span>
+        </div>
+        <button class="card-btn btn-review">Review ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEI -->
+  <div class="card" data-topic="dei" data-status="in-progress">
+    <div class="card-body">
+      <div class="card-icon">🌍</div>
+      <h3>Diversity, Equity &amp; Inclusion</h3>
+      <p class="desc">Cultural competency in clinical settings, health equity frameworks, and inclusive patient care practices across diverse populations.</p>
+      <div class="card-progress">
+        <div class="card-progress-track"><div class="card-progress-fill" style="width:56%"></div></div>
+        <div class="card-progress-label"><span>5 of 9 modules</span><span>56%</span></div>
+      </div>
+      <div class="card-footer">
+        <div class="card-meta">
+          <span>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            40 min
+          </span>
+          <span>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            9 modules
+          </span>
+        </div>
+        <button class="card-btn btn-continue">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Implicit Bias -->
+  <div class="card" data-topic="bias" data-status="not-started">
+    <div class="card-body">
+      <div class="card-icon">🧠</div>
+      <h3>Implicit Bias in Healthcare</h3>
+      <p class="desc">Recognizing unconscious bias patterns, understanding their impact on clinical decisions, and applying evidence-based mitigation strategies.</p>
+      <div class="card-progress">
+        <div class="card-progress-track"><div class="card-progress-fill" style="width:0%"></div></div>
+        <div class="card-progress-label"><span>0 of 8 modules</span><span>0%</span></div>
+      </div>
+      <div class="card-footer">
+        <div class="card-meta">
+          <span>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            35 min
+          </span>
+          <span>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            8 modules
+          </span>
+        </div>
+        <button class="card-btn btn-start">Start →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Harassment Prevention -->
+  <div class="card" data-topic="harass" data-status="not-started">
+    <div class="card-body">
+      <div class="card-icon">⚖️</div>
+      <h3>Harassment Prevention</h3>
+      <p class="desc">Identifying quid pro quo and hostile environment harassment, bystander intervention strategies, and organizational reporting channels.</p>
+      <div class="card-progress">
+        <div class="card-progress-track"><div class="card-progress-fill" style="width:0%"></div></div>
+        <div class="card-progress-label"><span>0 of 7 modules</span><span>0%</span></div>
+      </div>
+      <div class="card-footer">
+        <div class="card-meta">
+          <span>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            30 min
+          </span>
+          <span>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            7 modules
+          </span>
+        </div>
+        <button class="card-btn btn-start">Start →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fire Safety -->
+  <div class="card" data-topic="fire" data-status="not-started">
+    <div class="card-body">
+      <div class="card-icon">🔥</div>
+      <h3>Fire Safety &amp; Emergency Preparedness</h3>
+      <p class="desc">RACE/PASS protocols, facility evacuation procedures, fire extinguisher operation, and emergency communication plans.</p>
+      <div class="card-progress">
+        <div class="card-progress-track"><div class="card-progress-fill" style="width:0%"></div></div>
+        <div class="card-progress-label"><span>0 of 6 modules</span><span>0%</span></div>
+      </div>
+      <div class="card-footer">
+        <div class="card-meta">
+          <span>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            25 min
+          </span>
+          <span>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            6 modules
+          </span>
+        </div>
+        <button class="card-btn btn-start">Start →</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── FOOTER ─────────────────────────────────────── -->
+<footer class="footer">
+  <p>Meets FTCA deeming requirements per HRSA PIN 2024-02 &bull; Records retained per 45 CFR &sect; 74.53</p>
+  <p style="margin-top:8px;"><a href="#">Privacy Policy</a> &nbsp;&bull;&nbsp; <a href="#">Terms</a> &nbsp;&bull;&nbsp; <a href="#">Support</a></p>
+</footer>
+
+<!-- ─── FILTER LOGIC ───────────────────────────────── -->
+<script>
+(function() {
+  const pills = document.querySelectorAll('.pill');
+  const cards = document.querySelectorAll('.card');
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const filter = pill.dataset.filter;
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.status === filter) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
